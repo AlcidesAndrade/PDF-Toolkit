@@ -20,4 +20,5 @@ Abra o `index.html` no navegador, direto do computador ou pelo GitHub Pages. Nã
 
 - `index.html`: o app inteiro.
 - `lib/`: bibliotecas e fontes (Inter e Inter Tight, licença SIL Open Font License).
+- `og-image.png`: imagem que aparece na prévia do link (WhatsApp, redes sociais).
 - `tools/gerar-versao-web.js`: gera uma versão que carrega as bibliotecas de CDN, para hospedar onde a pasta `lib/` não existe.

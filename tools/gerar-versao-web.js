@@ -2,7 +2,7 @@
 // Uso: node tools/gerar-versao-web.js <arquivo-de-saida.html>
 //
 // A versão local carrega tudo da pasta lib/ e tem uma política de segurança (CSP) que só
-// aceita arquivos locais. No claude.ai essas pastas não existem e a própria plataforma já
+// aceita arquivos do próprio app. No claude.ai essas pastas não existem e a própria plataforma já
 // bloqueia conexões externas, então a versão web troca lib/ pelas mesmas versões no cdnjs,
 // as fontes locais pelo Google Fonts, e tira a CSP local (que barraria o CDN).
 const fs = require('fs'), path = require('path');
@@ -24,5 +24,9 @@ for (const [a, b] of swaps) {
 const csp = /<!-- Segurança:[\s\S]*?-->\s*<meta http-equiv="Content-Security-Policy"[^>]*>\s*/;
 if (!csp.test(html)) { console.error('Não encontrei a CSP local'); process.exit(1); }
 html = html.replace(csp, '');
+// Descrição usada pela busca do claude.ai. Fica só nesta versão: no site público, apps como
+// o WhatsApp mostrariam essa etiqueta na prévia do link.
+const search = '<meta name="claude:search" content="Caixa de ferramentas de PDF que roda no navegador, sem enviar o arquivo a nenhum servidor. Divide o documento em partes clicando entre as miniaturas ou digitando intervalos, recorta uma área de uma página arrastando um retângulo e converte PDF para EPUB, com texto ajustável ou layout fixo. Página escura com miniaturas, prévia do livro e botões para baixar. Parecido com um divisor de PDF, cortador de PDF ou conversor PDF para EPUB.">';
+html = html.replace('</title>', '</title>\n' + search);
 fs.writeFileSync(out, html);
 console.log('Versão web gravada em ' + out);
